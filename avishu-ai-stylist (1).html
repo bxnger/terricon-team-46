@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVISHU — AI STYLIST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #999999;
+      --gray-700: #333333;
+      --line: 1px solid #000;
+      --line-light: 1px solid #e0e0e0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 40px;
+      border-bottom: var(--line);
+      background: var(--white);
+      mix-blend-mode: normal;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 0.12em;
+      text-decoration: none; color: var(--black);
+    }
+    .nav-logo span { font-family: 'Manrope', sans-serif; font-size: 9px; font-weight: 300; letter-spacing: 0.3em; display: block; text-transform: uppercase; color: var(--gray-400); margin-top: -2px; }
+    .nav-links { display: flex; gap: 36px; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--black); font-weight: 500; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 0.4; }
+    .nav-cta {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      border: var(--line); padding: 10px 24px;
+      background: var(--black); color: var(--white);
+      text-decoration: none; font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--white); color: var(--black); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: var(--line);
+      padding-top: 80px;
+    }
+    .hero-left {
+      padding: 80px 60px 80px 40px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-right: var(--line);
+    }
+    .hero-eyebrow {
+      font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gray-400); font-weight: 500;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 9vw, 140px);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      margin: 40px 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-title span {
+      display: block;
+      line-height: 0.92;
+    }
+    .hero-title-gray { color: var(--gray-400); }
+    .hero-title em {
+      font-style: normal;
+      display: block;
+      color: var(--gray-400);
+      line-height: 0.92;
+    }
+    .hero-desc {
+      font-size: 14px; line-height: 1.8; color: var(--gray-700);
+      font-weight: 300; max-width: 380px;
+    }
+    .hero-actions { display: flex; gap: 16px; margin-top: 48px; flex-wrap: wrap; }
+    .btn-primary {
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      background: var(--black); color: var(--white);
+      border: var(--line); padding: 16px 32px; font-weight: 500;
+       transition: all 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--white); color: var(--black); }
+    .btn-ghost {
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      background: transparent; color: var(--black);
+      border: var(--line); padding: 16px 32px; font-weight: 500;
+       transition: all 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { background: var(--black); color: var(--white); }
+    .hero-stats { display: flex; gap: 48px; padding-top: 48px; border-top: var(--line-light); }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: 0.05em; display: block; }
+    .stat-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); font-weight: 500; }
+
+    .hero-right {
+      background: var(--black);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 60px 40px;
+      position: relative; overflow: hidden;
+    }
+    .hero-visual {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #1a1a1a 0%, #000 60%);
+    }
+    .hero-visual-grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, #222 59px, #222 60px),
+                        repeating-linear-gradient(90deg, transparent, transparent 59px, #222 59px, #222 60px);
+      opacity: 0.4;
+    }
+    .hero-badge {
+      position: absolute; top: 40px; right: 40px;
+      border: 1px solid #444; padding: 14px 20px; z-index: 2;
+    }
+    .hero-badge p { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #888; font-weight: 500; }
+    .hero-badge strong { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--white); display: block; letter-spacing: 0.08em; }
+    .hero-card {
+      position: relative; z-index: 2;
+      border: 1px solid #333; padding: 32px;
+      background: rgba(255,255,255,0.03);
+    }
+    .hero-card-label { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: #666; margin-bottom: 20px; font-weight: 500; }
+    .hero-outfit { display: flex; flex-direction: column; gap: 12px; }
+    .outfit-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 0; border-bottom: 1px solid #222;
+    }
+    .outfit-item:last-child { border-bottom: none; }
+    .outfit-dot { width: 8px; height: 8px; background: var(--white); flex-shrink: 0; }
+    .outfit-name { font-size: 13px; color: var(--white); font-weight: 300; flex: 1; }
+    .outfit-tag { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #555; }
+    .outfit-price { font-size: 13px; color: #888; }
+    .hero-ai-label {
+      margin-top: 24px;
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: #444;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ai-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    /* MODULES */
+    section { border-bottom: var(--line); }
+
+    .section-header {
+      padding: 80px 40px 0;
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+    .section-number { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray-400); font-weight: 500; }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 6vw, 90px);
+      line-height: 1; letter-spacing: 0.02em;
+    }
+
+    /* MODULE 01 — AI STYLIST */
+    .stylist-section { }
+    .stylist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: var(--line); margin-top: 60px;
+    }
+    .stylist-col { padding: 48px 40px; border-right: var(--line); }
+    .stylist-col:last-child { border-right: none; }
+    .stylist-col-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: var(--gray-200);
+      line-height: 1; margin-bottom: 24px;
+    }
+    .stylist-col h3 {
+      font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+      font-weight: 700; margin-bottom: 16px;
+    }
+    .stylist-col p { font-size: 13px; line-height: 1.8; color: var(--gray-700); font-weight: 300; }
+
+    /* TRY-ON SECTION */
+    .tryon-section { }
+    .tryon-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .tryon-left {
+      padding: 80px 40px;
+      border-right: var(--line);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tryon-right {
+      padding: 80px 40px;
+      background: var(--gray-100);
+      display: flex; flex-direction: column;
+    }
+
+    /* UPLOAD ZONE */
+    .upload-zone {
+      border: 1px dashed #bbb;
+      padding: 60px 40px; text-align: center;
+      transition: all 0.2s;  margin-bottom: 24px;
+      position: relative; overflow: hidden;
+    }
+    .upload-zone:hover { border-color: var(--black); background: #fafafa; }
+    .upload-zone.drag-over { background: var(--gray-200); border-color: var(--black); }
+    .upload-icon {
+      width: 48px; height: 48px; margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .upload-icon svg { width: 100%; height: 100%; }
+    .upload-label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 8px; }
+    .upload-sublabel { font-size: 12px; color: var(--gray-400); }
+    input[type="file"] { display: none; }
+
+    .preview-area {
+      width: 100%; aspect-ratio: 3/4;
+      border: var(--line-light);
+      background: var(--gray-100);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .preview-area img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .preview-placeholder { text-align: center; }
+    .preview-placeholder p { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); }
+
+    .overlay-controls {
+      margin-top: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .control-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: var(--line-light); }
+    .control-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; }
+    .control-value { font-size: 12px; color: var(--gray-400); }
+    input[type="range"] {
+      -webkit-appearance: none; width: 120px; height: 1px;
+      background: var(--gray-200); outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 12px; height: 12px;
+      background: var(--black); border-radius: 0; 
+    }
+
+    /* OUTFIT BUILDER */
+    .outfit-builder { padding: 80px 40px; }
+    .builder-header { margin-bottom: 60px; }
+    .builder-filters {
+      display: flex; gap: 0; margin-bottom: 48px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 12px 24px; border: var(--line); margin-right: -1px;
+      background: transparent;  font-weight: 500; font-family: 'Manrope', sans-serif;
+      transition: all 0.15s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--black); color: var(--white); }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--black);
+    }
+    .product-card {
+      background: var(--white); padding: 0;
+       overflow: hidden; position: relative;
+    }
+    .product-img {
+      aspect-ratio: 3/4;
+      background: var(--gray-100);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-img-inner {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-inner { transform: scale(1.04); }
+    .product-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    }
+    .product-img-placeholder svg { opacity: 0.15; }
+    .product-img-placeholder span { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); }
+    .product-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-overlay-btn {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      border: 1px solid var(--white); padding: 12px 20px; color: var(--white);
+      background: transparent;  font-family: 'Manrope', sans-serif; font-weight: 500;
+    }
+    .product-info { padding: 20px 20px 24px; }
+    .product-category { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray-400); font-weight: 500; margin-bottom: 6px; }
+    .product-name { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 14px; font-weight: 700; }
+    .product-add {
+      width: 32px; height: 32px; border: var(--line);
+      display: flex; align-items: center; justify-content: center;
+       transition: all 0.15s; font-size: 18px;
+      background: transparent;
+    }
+    .product-add:hover { background: var(--black); color: var(--white); }
+    .product-add.added { background: var(--black); color: var(--white); }
+
+    /* CURRENT OUTFIT */
+    .current-outfit {
+      position: fixed; right: 0; top: 80px; bottom: 0; width: 320px;
+      border-left: var(--line); background: var(--white);
+      z-index: 50; transform: translateX(100%); transition: transform 0.4s ease;
+      display: flex; flex-direction: column;
+    }
+    .current-outfit.open { transform: translateX(0); }
+    .outfit-panel-header {
+      padding: 24px 28px; border-bottom: var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .outfit-panel-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.05em; }
+    .outfit-close { font-size: 20px;  background: none; border: none; }
+    .outfit-items { flex: 1; overflow-y: auto; }
+    .outfit-entry { padding: 20px 28px; border-bottom: var(--line-light); display: flex; gap: 16px; align-items: center; }
+    .outfit-entry-img { width: 60px; height: 60px; background: var(--gray-100); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .outfit-entry-info { flex: 1; }
+    .outfit-entry-cat { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); font-weight: 500; }
+    .outfit-entry-name { font-size: 12px; font-weight: 500; margin-top: 2px; }
+    .outfit-entry-price { font-size: 12px; color: var(--gray-400); margin-top: 4px; }
+    .outfit-entry-remove { font-size: 16px;  color: var(--gray-400); transition: color 0.15s; background: none; border: none; }
+    .outfit-entry-remove:hover { color: var(--black); }
+    .outfit-total { padding: 24px 28px; border-top: var(--line); }
+    .outfit-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .outfit-total-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; }
+    .outfit-total-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; }
+    .outfit-buy { display: block; width: 100%; padding: 16px; background: var(--black); color: var(--white); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; border: none;  font-family: 'Manrope', sans-serif; font-weight: 700; transition: opacity 0.2s; }
+    .outfit-buy:hover { opacity: 0.7; }
+
+    /* OUTFIT TOGGLE */
+    .outfit-toggle {
+      position: fixed; right: 40px; bottom: 40px; z-index: 60;
+      background: var(--black); color: var(--white);
+      padding: 16px 24px; 
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
+      border: var(--line); display: flex; align-items: center; gap: 12px;
+      transition: all 0.2s;
+    }
+    .outfit-toggle:hover { background: var(--white); color: var(--black); }
+    .outfit-count {
+      width: 22px; height: 22px; border: 1px solid currentColor;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700;
+    }
+
+    /* HOW IT WORKS */
+    .how-section { padding-bottom: 0; }
+    .how-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: var(--line); margin-top: 60px;
+    }
+    .how-step { padding: 48px 40px; border-right: var(--line); position: relative; }
+    .how-step:last-child { border-right: none; }
+    .step-arrow {
+      position: absolute; top: 48px; right: -16px; z-index: 1;
+      font-size: 20px; color: var(--gray-200);
+      display: flex; align-items: center;
+    }
+    .how-step:last-child .step-arrow { display: none; }
+    .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: var(--gray-200); line-height: 1; margin-bottom: 24px; }
+    .step-title { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+    .step-desc { font-size: 13px; line-height: 1.75; color: var(--gray-700); font-weight: 300; }
+
+    /* FOOTER */
+    footer {
+      padding: 60px 40px;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 40px;
+    }
+    .footer-copy { font-size: 11px; color: var(--gray-400); letter-spacing: 0.1em; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: 0.1em; text-align: center; }
+    .footer-links { display: flex; justify-content: flex-end; gap: 32px; }
+    .footer-links a { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; color: var(--gray-400); transition: color 0.2s; font-weight: 500; }
+    .footer-links a:hover { color: var(--black); }
+
+    /* MARQUEE */
+    .marquee-wrap { border-top: var(--line); border-bottom: var(--line); overflow: hidden; padding: 20px 0; background: var(--black); }
+    .marquee-track { display: flex; gap: 0; white-space: nowrap; animation: marquee 20s linear infinite; }
+    .marquee-item { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.15em; color: var(--white); padding: 0 48px; opacity: 0.8; }
+    .marquee-sep { color: #444; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ANIMATE IN */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* AI CHAT WIDGET */
+    .ai-widget {
+      position: fixed; left: 40px; bottom: 40px; z-index: 60;
+      width: 360px; background: var(--white); border: var(--line);
+      display: none; flex-direction: column;
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.08);
+    }
+    .ai-widget.open { display: flex; }
+    .ai-widget-header {
+      padding: 16px 20px; border-bottom: var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ai-widget-title { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 700; }
+    .ai-status { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); }
+    .ai-messages { padding: 20px; height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .ai-msg { max-width: 90%; }
+    .ai-msg.bot { align-self: flex-start; }
+    .ai-msg.user { align-self: flex-end; }
+    .ai-msg p { font-size: 12px; line-height: 1.6; padding: 12px 16px; }
+    .ai-msg.bot p { background: var(--gray-100); }
+    .ai-msg.user p { background: var(--black); color: var(--white); }
+    .ai-input-row {
+      padding: 16px 20px; border-top: var(--line);
+      display: flex; gap: 0;
+    }
+    .ai-input {
+      flex: 1; border: var(--line-light); padding: 10px 14px;
+      font-size: 12px; font-family: 'Manrope', sans-serif; outline: none;
+      background: transparent;
+    }
+    .ai-send {
+      padding: 10px 16px; background: var(--black); color: var(--white);
+      border: none;  font-size: 12px; font-family: 'Manrope', sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .ai-trigger {
+      position: fixed; left: 40px; bottom: 40px; z-index: 59;
+      background: var(--white); border: var(--line);
+      padding: 14px 20px; 
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 700;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      /* NAV */
+      nav { padding: 14px 16px; }
+      .nav-links { display: none; }
+      .nav-logo { font-size: 22px; }
+      .nav-cta { padding: 8px 16px; font-size: 10px; }
+
+      /* HERO */
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 64px;
+      }
+      .hero-right { display: none; }
+      .hero-left {
+        padding: 40px 16px 48px;
+        gap: 32px;
+      }
+      .hero-eyebrow { font-size: 9px; }
+      .hero-title {
+        font-size: clamp(56px, 17vw, 80px);
+        margin: 24px 0 20px;
+      }
+      .hero-desc { font-size: 13px; max-width: 100%; }
+      .hero-actions { flex-direction: column; gap: 10px; margin-top: 28px; }
+      .btn-primary, .btn-ghost { width: 100%; text-align: center; padding: 14px 20px; }
+      .hero-stats { gap: 28px; padding-top: 32px; flex-wrap: wrap; }
+      .stat-num { font-size: 32px; }
+
+      /* SECTION HEADERS */
+      .section-header {
+        padding: 48px 16px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .section-title { font-size: clamp(40px, 12vw, 64px); }
+
+      /* STYLIST GRID */
+      .stylist-grid { grid-template-columns: 1fr; margin-top: 40px; }
+      .stylist-col { padding: 32px 16px; border-right: none; border-bottom: var(--line); }
+      .stylist-col:last-child { border-bottom: none; }
+      .stylist-col-num { font-size: 48px; margin-bottom: 16px; }
+
+      /* OUTFIT BUILDER */
+      .outfit-builder { padding: 40px 16px; }
+      .builder-header { margin-bottom: 32px; }
+      .builder-filters { gap: 0; margin-bottom: 28px; }
+      .filter-btn { padding: 10px 16px; font-size: 9px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-info { padding: 12px 12px 16px; }
+      .product-name { font-size: 12px; }
+      .product-price { font-size: 13px; }
+
+      /* TRY-ON */
+      .tryon-inner { grid-template-columns: 1fr; }
+      .tryon-left {
+        padding: 40px 16px;
+        border-right: none;
+        border-bottom: var(--line);
+      }
+      .tryon-right { padding: 40px 16px; }
+      .upload-zone { padding: 40px 20px; }
+      .control-row { gap: 8px; }
+      .control-label { font-size: 10px; }
+      input[type="range"] { width: 80px; }
+
+      /* HOW IT WORKS */
+      .how-steps { grid-template-columns: 1fr; margin-top: 40px; }
+      .how-step { padding: 32px 16px; border-right: none; border-bottom: var(--line); }
+      .how-step:last-child { border-bottom: none; }
+      .step-arrow { display: none; }
+      .step-num { font-size: 56px; margin-bottom: 16px; }
+
+      /* OUTFIT PANEL */
+      .current-outfit { width: 100%; top: 64px; }
+
+      /* FIXED BUTTONS */
+      .outfit-toggle {
+        right: 16px; bottom: 16px;
+        padding: 12px 16px;
+        font-size: 9px;
+      }
+      .ai-trigger {
+        left: 16px; bottom: 16px;
+        padding: 12px 16px;
+        font-size: 9px;
+      }
+      .ai-widget {
+        left: 16px; bottom: 72px;
+        width: calc(100vw - 32px);
+      }
+
+      /* FOOTER */
+      footer {
+        grid-template-columns: 1fr;
+        padding: 40px 16px;
+        gap: 24px;
+        text-align: center;
+      }
+      .footer-links { justify-content: center; flex-wrap: wrap; gap: 20px; }
+      .footer-logo { font-size: 32px; }
+
+      /* MARQUEE */
+      .marquee-item { font-size: 14px; padding: 0 28px; }
+
+      /* ОТКЛЮЧАЕМ fade-up на мобильных */
+      .fade-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      AVISHU
+      <span>Clothing Manufacturer · Est. 2015</span>
+    </a>
+    <div class="nav-links">
+      <a href="#stylist">AI Стилист</a>
+      <a href="#tryon">Примерка</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#how">Как работает</a>
+    </div>
+    <a href="#catalog" class="nav-cta">Начать</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <p class="hero-eyebrow">AI Stylist & Virtual Try-On — 2025</p>
+      <div>
+        <h1 class="hero-title">
+          <span>ТВОЙ</span>
+          <span>ОБРАЗ</span>
+          <span class="hero-title-gray">ЗА 30</span>
+          <span>СЕКУНД</span>
+        </h1>
+        <p class="hero-desc">
+          Искусственный интеллект AVISHU подбирает образы из ассортимента
+          и позволяет примерить одежду виртуально — прямо из браузера.
+          Без возвратов. Без сомнений.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary">Собрать образ</a>
+          <a href="#tryon" class="btn-ghost">Виртуальная примерка</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Лет в моде</span>
+        </div>
+        <div>
+          <span class="stat-num">–38%</span>
+          <span class="stat-label">Возвратов</span>
+        </div>
+        <div>
+          <span class="stat-num">AI</span>
+          <span class="stat-label">Рекомендации</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual"></div>
+      <div class="hero-visual-grid"></div>
+      <div class="hero-badge">
+        <p>Образ дня</p>
+        <strong>CASUAL ZEN</strong>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">AI рекомендует — сегодня</p>
+        <div class="hero-outfit">
+          <div class="outfit-item">
+            <div class="outfit-dot"></div>
+            <span class="outfit-name">Велюровый топ ZEN</span>
+            <span class="outfit-tag">Верх</span>
+            <span class="outfit-price">12 900 ₸</span>
+          </div>
+          <div class="outfit-item">
+            <div class="outfit-dot"></div>
+            <span class="outfit-name">Wide-leg брюки</span>
+            <span class="outfit-tag">Низ</span>
+            <span class="outfit-price">18 500 ₸</span>
+          </div>
+          <div class="outfit-item">
+            <div class="outfit-dot"></div>
+            <span class="outfit-name">Лоферы кожаные</span>
+            <span class="outfit-tag">Обувь</span>
+            <span class="outfit-price">24 000 ₸</span>
+          </div>
+          <div class="outfit-item">
+            <div class="outfit-dot"></div>
+            <span class="outfit-name">Мини-сумка</span>
+            <span class="outfit-tag">Аксессуар</span>
+            <span class="outfit-price">9 900 ₸</span>
+          </div>
+        </div>
+        <p class="hero-ai-label"><span class="ai-dot"></span> AI подбирает образ в реальном времени</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">AI STYLIST</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">VIRTUAL TRY-ON</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">AVISHU 2025</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">ЖЕНСКАЯ ОДЕЖДА</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">КАЗАХСТАН</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">AI STYLIST</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">VIRTUAL TRY-ON</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">AVISHU 2025</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">ЖЕНСКАЯ ОДЕЖДА</span>
+      <span class="marquee-item marquee-sep">—</span>
+      <span class="marquee-item">КАЗАХСТАН</span>
+      <span class="marquee-item marquee-sep">—</span>
+    </div>
+  </div>
+
+  <!-- STYLIST MODULE -->
+  <section class="stylist-section" id="stylist">
+    <div class="section-header fade-up">
+      <span class="section-number">01 / Модуль</span>
+      <h2 class="section-title">AI СТИЛИСТ</h2>
+    </div>
+    <div class="stylist-grid">
+      <div class="stylist-col fade-up">
+        <div class="stylist-col-num">01</div>
+        <h3>Подбор образа</h3>
+        <p>Выберите стиль — casual, office, sport, evening — и AI автоматически скомбинирует верх, низ, обувь и аксессуары из актуального ассортимента AVISHU.</p>
+      </div>
+      <div class="stylist-col fade-up">
+        <div class="stylist-col-num">02</div>
+        <h3>Цвет & сочетание</h3>
+        <p>Алгоритм учитывает колористическую совместимость изделий. Никаких «не сочетается» — только гармоничные образы, одобренные цветовой теорией.</p>
+      </div>
+      <div class="stylist-col fade-up">
+        <div class="stylist-col-num">03</div>
+        <h3>Под сценарий</h3>
+        <p>Укажите повод: работа, свидание, прогулка, мероприятие. AI предложит несколько готовых образов с возможностью добавить всё в корзину одним кликом.</p>
+      </div>
+    </div>
+    <div class="outfit-builder" id="catalog">
+      <div class="builder-header fade-up">
+        <p class="section-number">Выберите стиль образа</p>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:36px;margin-top:8px;letter-spacing:0.03em;">КАТАЛОГ ТОВАРОВ</h3>
+      </div>
+      <div class="builder-filters fade-up">
+        <button class="filter-btn active" onclick="filterProducts('all',this)">Все</button>
+        <button class="filter-btn" onclick="filterProducts('casual',this)">Casual</button>
+        <button class="filter-btn" onclick="filterProducts('office',this)">Office</button>
+        <button class="filter-btn" onclick="filterProducts('sport',this)">Sport</button>
+        <button class="filter-btn" onclick="filterProducts('evening',this)">Evening</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TRY-ON MODULE -->
+  <section class="tryon-section" id="tryon">
+    <div class="section-header fade-up">
+      <span class="section-number">02 / Модуль</span>
+      <h2 class="section-title">ВИРТУАЛЬНАЯ<br>ПРИМЕРКА</h2>
+    </div>
+    <div class="tryon-inner">
+      <div class="tryon-left">
+        <div>
+          <p class="fade-up" style="font-size:13px;line-height:1.8;color:var(--gray-700);font-weight:300;max-width:420px;margin-bottom:40px;">
+            Загрузите ваше фото или включите камеру. Технология компьютерного зрения определит силуэт и наложит выбранную одежду с учётом ваших пропорций.
+          </p>
+          <div class="upload-zone fade-up" id="uploadZone" onclick="document.getElementById('photoInput').click()">
+            <div class="upload-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="46" height="46" stroke="black" stroke-width="1"/>
+                <path d="M24 14V34M14 24H34" stroke="black" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <span class="upload-label">Загрузить фото</span>
+            <span class="upload-sublabel">JPG, PNG до 10 MB</span>
+          </div>
+          <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" />
+          <button class="btn-ghost fade-up" style="margin-top:16px;width:100%;text-align:center;" onclick="startCamera()">
+            Включить камеру
+          </button>
+        </div>
+        <div class="overlay-controls fade-up">
+          <p style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gray-400);margin-bottom:8px;font-weight:500;">Настройки наложения</p>
+          <div class="control-row">
+            <span class="control-label">Прозрачность</span>
+            <input type="range" min="0" max="100" value="85" oninput="document.getElementById('opacityVal').textContent=this.value+'%'" />
+            <span class="control-value" id="opacityVal">85%</span>
+          </div>
+          <div class="control-row">
+            <span class="control-label">Масштаб</span>
+            <input type="range" min="80" max="120" value="100" oninput="document.getElementById('scaleVal').textContent=this.value+'%'" />
+            <span class="control-value" id="scaleVal">100%</span>
+          </div>
+          <div class="control-row">
+            <span class="control-label">Смещение Y</span>
+            <input type="range" min="-30" max="30" value="0" oninput="document.getElementById('yVal').textContent=this.value+'px'" />
+            <span class="control-value" id="yVal">0px</span>
+          </div>
+        </div>
+      </div>
+      <div class="tryon-right">
+        <p class="section-number" style="margin-bottom:24px;">Превью примерки</p>
+        <div class="preview-area" id="previewArea">
+          <div class="preview-placeholder" id="previewPlaceholder">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="1" y="1" width="46" height="46" stroke="#ccc"/><circle cx="24" cy="18" r="6" stroke="#ccc"/><path d="M10 42c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#ccc"/></svg>
+            <p style="margin-top:16px;">Загрузите фото для примерки</p>
+          </div>
+          <img id="previewImg" alt="Preview" />
+          <canvas id="tryonCanvas" style="position:absolute;inset:0;width:100%;height:100%;display:none;"></canvas>
+        </div>
+        <div style="margin-top:24px;">
+          <p class="section-number" style="margin-bottom:16px;">Выбранная одежда</p>
+          <div id="selectedForTryon" style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--gray-400);">
+            <p>Добавьте товары из каталога для примерки</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how">
+    <div class="section-header fade-up">
+      <span class="section-number">03 / Процесс</span>
+      <h2 class="section-title">КАК ЭТО<br>РАБОТАЕТ</h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step fade-up">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Выберите стиль</h3>
+        <p class="step-desc">Укажите повод, предпочтительный стиль и цветовую гамму. AI учтёт ваши предпочтения.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="how-step fade-up">
+        <div class="step-num">02</div>
+        <h3 class="step-title">AI подбирает</h3>
+        <p class="step-desc">Алгоритм комбинирует товары из каталога AVISHU в целостный образ с учётом цвета и силуэта.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="how-step fade-up">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Примерьте</h3>
+        <p class="step-desc">Загрузите фото или включите камеру — технология виртуальной примерки наложит образ на вас.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="how-step fade-up">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Купите образ</h3>
+        <p class="step-desc">Добавьте весь образ в корзину одним кликом. Меньше сомнений — меньше возвратов.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-copy">© 2025 AVISHU. Clothing Manufacturer since 2015.<br>Казахстан — Астана, Алматы, Атырау</p>
+    <div class="footer-logo">AVISHU</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">О бренде</a>
+      <a href="#">Контакты</a>
+    </div>
+  </footer>
+
+  <!-- OUTFIT PANEL -->
+  <div class="current-outfit" id="outfitPanel">
+    <div class="outfit-panel-header">
+      <span class="outfit-panel-title">МОЙ ОБРАЗ</span>
+      <button class="outfit-close" onclick="toggleOutfitPanel()">✕</button>
+    </div>
+    <div class="outfit-items" id="outfitItems">
+      <p style="padding:28px;font-size:12px;color:var(--gray-400);letter-spacing:0.1em;">Добавьте товары из каталога</p>
+    </div>
+    <div class="outfit-total">
+      <div class="outfit-total-row">
+        <span class="outfit-total-label">Итого</span>
+        <span class="outfit-total-price" id="totalPrice">0 ₸</span>
+      </div>
+      <button class="outfit-buy">Купить образ целиком</button>
+    </div>
+  </div>
+
+  <!-- OUTFIT TOGGLE -->
+  <button class="outfit-toggle" id="outfitToggle" onclick="toggleOutfitPanel()">
+    <span>Мой образ</span>
+    <span class="outfit-count" id="outfitCount">0</span>
+  </button>
+
+  <!-- AI TRIGGER -->
+  <button class="ai-trigger" id="aiTrigger" onclick="toggleAiWidget()">
+    <span class="ai-dot" style="background:var(--black)"></span>
+    AI Стилист
+  </button>
+
+  <!-- AI WIDGET -->
+  <div class="ai-widget" id="aiWidget">
+    <div class="ai-widget-header">
+      <span class="ai-widget-title">AI Стилист AVISHU</span>
+      <div class="ai-status"><span class="ai-dot"></span>Онлайн</div>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot"><p>Привет! Я AI-стилист AVISHU. Скажите мне повод или стиль — я подберу идеальный образ из нашей коллекции. 👗</p></div>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" class="ai-input" id="aiInput" placeholder="Напишите стиль или повод..." onkeydown="if(event.key==='Enter')sendAiMessage()" />
+      <button class="ai-send" onclick="sendAiMessage()">→</button>
+    </div>
+  </div>
+
+  <script>
+    
+
+    // PRODUCTS DATA
+    const products = [
+      { id:1, name:'Велюровый топ ZEN', category:'Верх', style:'casual', price:12900, color:'#2d2d2d' },
+      { id:2, name:'Wide-leg брюки', category:'Низ', style:'casual', price:18500, color:'#1a1a1a' },
+      { id:3, name:'Классический блейзер', category:'Верх', style:'office', price:32000, color:'#3d3d3d' },
+      { id:4, name:'Прямые брюки офис', category:'Низ', style:'office', price:22000, color:'#222' },
+      { id:5, name:'Спортивный топ', category:'Верх', style:'sport', price:8900, color:'#111' },
+      { id:6, name:'Джоггеры', category:'Низ', style:'sport', price:14500, color:'#1c1c1c' },
+      { id:7, name:'Вечернее платье', category:'Платье', style:'evening', price:45000, color:'#0a0a0a' },
+      { id:8, name:'Велюровый костюм', category:'Комплект', style:'casual', price:38000, color:'#2a2a2a' },
+    ];
+
+    let outfit = [];
+    let currentFilter = 'all';
+
+    function filterProducts(style, btn) {
+      currentFilter = style;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const filtered = currentFilter === 'all' ? products : products.filter(p => p.style === currentFilter);
+      grid.innerHTML = filtered.map(p => {
+        const inOutfit = outfit.find(o => o.id === p.id);
+        return `
+        <div class="product-card" data-id="${p.id}">
+          <div class="product-img">
+            <div class="product-img-placeholder" style="background:${p.color}15;">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="${p.color}" stroke-opacity="0.3"/><path d="M12 14h16M12 20h12M12 26h8" stroke="${p.color}" stroke-opacity="0.4"/></svg>
+              <span>${p.category}</span>
+            </div>
+            <div class="product-overlay">
+              <button class="product-overlay-btn" onclick="tryOn(${p.id})">Примерить</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-category">${p.category} · ${p.style}</p>
+            <p class="product-name">${p.name}</p>
+            <div class="product-footer">
+              <span class="product-price">${p.price.toLocaleString('ru')} ₸</span>
+              <button class="product-add ${inOutfit ? 'added' : ''}" onclick="toggleOutfit(${p.id})">${inOutfit ? '✓' : '+'}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleOutfit(id) {
+      const p = products.find(x => x.id === id);
+      const idx = outfit.findIndex(x => x.id === id);
+      if(idx > -1) outfit.splice(idx, 1);
+      else outfit.push(p);
+      renderProducts();
+      renderOutfitPanel();
+      updateOutfitCount();
+    }
+
+    function renderOutfitPanel() {
+      const container = document.getElementById('outfitItems');
+      if(outfit.length === 0) {
+        container.innerHTML = '<p style="padding:28px;font-size:12px;color:var(--gray-400);letter-spacing:0.1em;">Добавьте товары из каталога</p>';
+      } else {
+        container.innerHTML = outfit.map(p => `
+          <div class="outfit-entry">
+            <div class="outfit-entry-img">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" stroke="#ccc"/></svg>
+            </div>
+            <div class="outfit-entry-info">
+              <p class="outfit-entry-cat">${p.category}</p>
+              <p class="outfit-entry-name">${p.name}</p>
+              <p class="outfit-entry-price">${p.price.toLocaleString('ru')} ₸</p>
+            </div>
+            <button class="outfit-entry-remove" onclick="toggleOutfit(${p.id})">✕</button>
+          </div>`).join('');
+      }
+      const total = outfit.reduce((s, p) => s + p.price, 0);
+      document.getElementById('totalPrice').textContent = total.toLocaleString('ru') + ' ₸';
+    }
+
+    function updateOutfitCount() {
+      document.getElementById('outfitCount').textContent = outfit.length;
+    }
+
+    function toggleOutfitPanel() {
+      document.getElementById('outfitPanel').classList.toggle('open');
+    }
+
+    function tryOn(id) {
+      const p = products.find(x => x.id === id);
+      const sel = document.getElementById('selectedForTryon');
+      sel.innerHTML = `<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee;">
+        <div style="width:8px;height:8px;background:#000;"></div>
+        <span style="font-size:13px;font-weight:500;">${p.name}</span>
+        <span style="font-size:12px;color:#999;margin-left:auto;">${p.price.toLocaleString('ru')} ₸</span>
+      </div>`;
+      document.getElementById('tryon').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // PHOTO UPLOAD
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.getElementById('previewImg');
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        document.getElementById('previewPlaceholder').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startCamera() {
+      const video = document.createElement('video');
+      video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+      video.autoplay = true;
+      document.getElementById('previewArea').appendChild(video);
+      document.getElementById('previewPlaceholder').style.display = 'none';
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => { video.srcObject = stream; })
+        .catch(() => alert('Доступ к камере не разрешён'));
+    }
+
+    // AI WIDGET
+    const aiResponses = {
+      casual: 'Для casual рекомендую: Велюровый топ ZEN + Wide-leg брюки + белые кроссовки. Лаконично и комфортно.',
+      office: 'Для офиса идеально: Классический блейзер + Прямые брюки + оксфорды. Строго и элегантно.',
+      sport: 'Спортивный образ: Спортивный топ + Джоггеры + кроссовки. Функционально и стильно.',
+      evening: 'На вечер: Вечернее платье + клатч + каблук. Безупречно.',
+      default: 'Опишите повод — работа, прогулка, свидание или вечеринка — и я подберу идеальный образ!'
+    };
+    function toggleAiWidget() {
+      document.getElementById('aiWidget').classList.toggle('open');
+    }
+    function sendAiMessage() {
+      const input = document.getElementById('aiInput');
+      const text = input.value.trim();
+      if(!text) return;
+      const msgs = document.getElementById('aiMessages');
+      msgs.innerHTML += `<div class="ai-msg user"><p>${text}</p></div>`;
+      input.value = '';
+      const key = Object.keys(aiResponses).find(k => text.toLowerCase().includes(k)) || 'default';
+      setTimeout(() => {
+        msgs.innerHTML += `<div class="ai-msg bot"><p>${aiResponses[key]}</p></div>`;
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 600);
+    }
+
+    // SCROLL ANIMATIONS
+    if (window.innerWidth <= 768) {
+      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    }
+
+    // DRAG UPLOAD
+    const zone = document.getElementById('uploadZone');
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if(file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = document.getElementById('previewImg');
+          img.src = ev.target.result;
+          img.style.display = 'block';
+          document.getElementById('previewPlaceholder').style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // INIT
+    renderProducts();
+  </script>
+</body>
+</html>
